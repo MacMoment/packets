@@ -56,13 +56,13 @@ class PacketSender:
                 # Receive response (optional)
                 try:
                     response = sock.recv(1024)
-                except:
+                except socket.timeout:
                     pass
                 
                 sock.close()
                 self.packets_sent += 1
                 
-            except Exception as e:
+            except (socket.error, ConnectionRefusedError, OSError):
                 self.packets_failed += 1
             
             # Update test status
@@ -100,7 +100,7 @@ class PacketSender:
                 sock.close()
                 self.packets_sent += 1
                 
-            except Exception as e:
+            except (socket.error, OSError):
                 self.packets_failed += 1
             
             # Update test status
